@@ -4,7 +4,7 @@ License URI: http://www.gnu.org/licenses/gpl-3.0.html
 License: GPLv3
 Requires at least: 6.8
 Requires PHP: 7.4
-Stable tag: 4.4.6
+Stable tag: 4.4.7
 Tags: rav messer, responder, elementor, contact form 7, email marketing
 Tested up to: 7.1
 
@@ -55,6 +55,10 @@ Step-by-step guide with screenshots: [Rav Messer forms plugin for WordPress](htt
 8. לשונית נמענים – צפייה ברשימות ובנמענים
 
 == Changelog ==
+
+= 4.4.7 =
+* Fix: saving a page in the Elementor editor no longer fails with a server error (500) when an Elementor Pro form with the "רב מסר" action holds its field matching as an array (PHP 8).
+* New: "טפסים לאלמנטור" widget – a yes/no field can be set as a consent checkbox ("תיבת הסכמה לדיוור"). It is always required and can show a link after its text, for example to the privacy policy.
 
 = 4.4.6 =
 * Plugin name is now "רב מסר - תוסף הטפסים" in the Plugins list, the admin menu and the settings page. The "לפני שמתחילים" tab and the installation steps use the current name of the connection in Rav Messer, "וורדפרס - תוסף הטפסים".

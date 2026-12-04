@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'ravmesser/responder',
-        'pretty_version' => '4.4.6',
-        'version' => '4.4.6.0',
-        'reference' => 'ac8daea57e28013f3221706996660a3eb6e10bc9',
+        'pretty_version' => '4.4.7',
+        'version' => '4.4.7.0',
+        'reference' => '770c04b520a7473cb60f918e5f0c5ad9c0f22113',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'ravmesser/responder' => array(
-            'pretty_version' => '4.4.6',
-            'version' => '4.4.6.0',
-            'reference' => 'ac8daea57e28013f3221706996660a3eb6e10bc9',
+            'pretty_version' => '4.4.7',
+            'version' => '4.4.7.0',
+            'reference' => '770c04b520a7473cb60f918e5f0c5ad9c0f22113',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

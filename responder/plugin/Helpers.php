@@ -188,6 +188,20 @@ class Helpers {
 	}
 
 	public static function jsonDecode( $content ) {
+		// PR1-I36: on PHP 8 json_decode() throws a TypeError for anything that is not a string, and the @ does not stop it.
+		// Elementor can hand over a setting that is already decoded (e.g. "responder_fields_map" as an array on save).
+		if ( is_array( $content ) ) {
+			return $content;
+		}
+
+		if ( is_object( $content ) ) {
+			$content = wp_json_encode( $content );
+		}
+
+		if ( ! is_string( $content ) ) {
+			return array();
+		}
+
 		$array = @json_decode( $content, true );
 
 		if ( empty( $array ) ) {

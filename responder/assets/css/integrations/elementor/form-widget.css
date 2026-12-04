@@ -15,6 +15,12 @@
 	padding: 0 0.2em;
 }
 
+/* PR1-I38: the link after the text of a consent checkbox. It keeps the label colour, so mark it as a link. */
+.responder-form-main-wrapper .res-consent-link {
+	color: inherit;
+	text-decoration: underline;
+}
+
 .responder-form-main-wrapper .responder-message-error {
 	color: red;
 	padding-top: 3px;

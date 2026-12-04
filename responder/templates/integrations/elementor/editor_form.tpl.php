@@ -56,6 +56,17 @@
         break;
       case 'bool':
         formField['typeHtml']   = 'checkbox';
+
+        // Consent checkbox: always required, with an optional link after its text.
+        if (personalField.type === 'bool' && settings[formFieldId + '_is_consent'] === 'yes') {
+          var consentLinkUrl = settings[formFieldId + '_consent_link_url'] || {};
+
+          formField['isRequired']  = true;
+          formField['consentLink'] = {
+            text: (settings[formFieldId + '_consent_link_text'] || '').trim(),
+            url: (consentLinkUrl.url || '').trim()
+          };
+        }
         break;
       case 'phone':
         formField['typeHtml']   = 'tel';
@@ -118,6 +129,9 @@
             <input id="{{ field.id }}" type="checkbox" />
             <label for="{{ field.id }}" class="elementor-field-label">
               {{ field.label }}
+              <# if (field.consentLink && field.consentLink.url) { #>
+                <a class="res-consent-link" href="{{ field.consentLink.url }}" target="_blank" rel="noopener">{{ field.consentLink.text || field.consentLink.url }}</a>
+              <# } #>
             </label>
           <# } else { #>
             <input id="{{ field.id }}" type="{{ field.typeHtml }}" placeholder="{{ field.placeholder }}" />

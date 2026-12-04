@@ -99,6 +99,16 @@ foreach ( $this->personal_fields as $personal_field ) {
 			break;
 		case 'bool':
 			$form_field['type_html'] = 'checkbox';
+
+			// Consent checkbox: always required, with an optional link after its text.
+			if ( PluginHelpers::getVal( $settings, "{$form_field_id}_is_consent", 'no' ) === 'yes' ) {
+				$consent_link_url              = PluginHelpers::getVal( $settings, "{$form_field_id}_consent_link_url", array() );
+				$form_field['is_required']     = true;
+				$form_field['consent_link']    = array(
+					'text' => trim( (string) PluginHelpers::getVal( $settings, "{$form_field_id}_consent_link_text", '' ) ),
+					'url'  => trim( (string) PluginHelpers::getVal( is_array( $consent_link_url ) ? $consent_link_url : array(), 'url', '' ) ),
+				);
+			}
 			break;
 		case 'phone':
 			$form_field['type_html'] = 'tel';
@@ -215,6 +225,9 @@ usort( $form_fields, 'uSortByOrder' );
 			  />
 			  <label for="<?php echo esc_attr( $field['id'] ); ?>" class="elementor-field-label">
 				<?php echo esc_html( $field['label'] ); ?>
+				<?php if ( ! empty( $field['consent_link']['url'] ) ) : ?>
+				  <a class="res-consent-link" href="<?php echo esc_url( $field['consent_link']['url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( '' !== $field['consent_link']['text'] ? $field['consent_link']['text'] : $field['consent_link']['url'] ); ?></a>
+				<?php endif ?>
 			  </label>
 
 			<?php else : ?>

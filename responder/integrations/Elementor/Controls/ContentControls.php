@@ -250,6 +250,32 @@ trait ContentControls {
 			)
 		);
 
+		// Consent checkbox: only a yes/no field of the list can be one. It is always required
+		// and can show a link after its text (e.g. to the privacy policy).
+		$is_bool_field      = $section_field['input_type'] === 'bool';
+		$required_condition = array(
+			'is_show_' . $section_field['id'] => 'yes',
+		);
+
+		if ( $is_bool_field ) {
+			$this->add_control(
+				$section_field['id'] . '_is_consent',
+				array(
+					'type'        => ElementorControlsMananger::SWITCHER,
+					'label'       => esc_html__( 'תיבת הסכמה לדיוור', 'responder' ),
+					'label_on'    => esc_html__( 'כן', 'responder' ),
+					'label_off'   => esc_html__( 'לא', 'responder' ),
+					'default'     => 'no',
+					'description' => esc_html__( 'תיבת הסכמה היא תמיד שדה חובה: אי אפשר לשלוח את הטופס בלי לסמן אותה. אפשר להוסיף אחרי הטקסט קישור, למשל למדיניות הפרטיות.', 'responder' ),
+					'condition'   => array(
+						'is_show_' . $section_field['id'] => 'yes',
+					),
+				)
+			);
+
+			$required_condition[ $section_field['id'] . '_is_consent!' ] = 'yes';
+		}
+
 		$this->add_control(
 			$section_field['id'] . '_required',
 			array(
@@ -258,9 +284,7 @@ trait ContentControls {
 				'label_on'  => esc_html__( 'כן', 'responder' ),
 				'label_off' => esc_html__( 'לא', 'responder' ),
 				'default'   => $section_field['show_and_required_field_default'],
-				'condition' => array(
-					'is_show_' . $section_field['id'] => 'yes',
-				),
+				'condition' => $required_condition,
 			)
 		);
 
@@ -337,6 +361,37 @@ trait ContentControls {
 				),
 			)
 		);
+
+		if ( $is_bool_field ) {
+			$this->add_control(
+				$section_field['id'] . '_consent_link_text',
+				array(
+					'type'        => ElementorControlsMananger::TEXT,
+					'label'       => esc_html__( 'טקסט הקישור', 'responder' ),
+					'placeholder' => esc_html__( 'מדיניות הפרטיות', 'responder' ),
+					'default'     => '',
+					'condition'   => array(
+						'is_show_' . $section_field['id']       => 'yes',
+						$section_field['id'] . '_is_consent' => 'yes',
+					),
+				)
+			);
+
+			$this->add_control(
+				$section_field['id'] . '_consent_link_url',
+				array(
+					'type'        => ElementorControlsMananger::URL,
+					'label'       => esc_html__( 'כתובת הקישור', 'responder' ),
+					'placeholder' => 'https://',
+					'options'     => false,
+					'description' => esc_html__( 'הקישור מוצג אחרי הטקסט של תיבת הסימון ונפתח בלשונית חדשה.', 'responder' ),
+					'condition'   => array(
+						'is_show_' . $section_field['id']       => 'yes',
+						$section_field['id'] . '_is_consent' => 'yes',
+					),
+				)
+			);
+		}
 
 		$this->add_control(
 			$section_field['id'] . '_field_placeholder',
